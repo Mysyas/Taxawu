@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:camera/camera.dart';
+import 'package:taxawu/components/Cards/loading_component.dart';
+import 'package:taxawu/components/Cards/scanner_result.dart';
+import 'package:taxawu/models/espece_model.dart';
 import 'package:taxawu/theme/app_colors.dart';
 
 class ScanPage extends StatefulWidget {
@@ -79,7 +82,13 @@ class _ScanPageState extends State<ScanPage>
     try {
       final XFile photo = await _cameraController!.takePicture();
       final bytes = await photo.readAsBytes();
-      setState(() => _capturedImageBytes = bytes);
+      setState(() {
+        _capturedImageBytes = bytes;
+        flash_on = true;
+      });
+      await toggleFlash();
+      // ignore: use_build_context_synchronously
+      afficherResultat(context);
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Erreur lors de la capture : $e')),
@@ -92,7 +101,10 @@ class _ScanPageState extends State<ScanPage>
         await _picker.pickImage(source: ImageSource.gallery, imageQuality: 90);
     if (img != null) {
       final bytes = await img.readAsBytes();
-      setState(() => _capturedImageBytes = bytes);
+      setState(() {
+        _capturedImageBytes = bytes;
+        flash_on = false;
+      });
     }
   }
 
@@ -132,6 +144,50 @@ class _ScanPageState extends State<ScanPage>
         _capturedImageBytes = null;
         _initCamera();
       });
+
+  Future<void> afficherResultat(BuildContext context) async {
+    showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => const LoadingComponent());
+    await Future.delayed(const Duration(seconds: 3));
+    // ignore: use_build_context_synchronously
+    Navigator.of(context, rootNavigator: true).pop();
+    // ignore: use_build_context_synchronously
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      barrierColor: Colors.black.withOpacity(0.55),
+      builder: (context) {
+        return EspeceResultSheet(
+          espece: Espece(
+              nom: "Nénuphar bleu",
+              categorie: "Plante aquatique",
+              description:
+                  "Plante aquatique sacrée dans l'Égypte antique, ses fleurs bleu pâle s'ouvrent le matin et se referment le soir.",
+              nomScientifique: "Nymphaea caerulea",
+              shortDescription:
+                  "Plante aquatique sacrée dans l'Égypte antique, ses fleurs bleu pâle s'ouvrent le matin et se referment le soir.",
+              lieu: "lieu"),
+          confiance: 0.91,
+          onVoirFiche: () {
+            Navigator.pop(context);
+
+            // Naviguer vers la fiche complète de l'espèce
+            // Navigator.push(
+            //   context,
+            //   MaterialPageRoute(
+            //     builder: (_) => EspeceDetailPage(
+            //       espece: espece,
+            //     ),
+            //   ),
+            // );
+          },
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -193,7 +249,7 @@ class _ScanPageState extends State<ScanPage>
                     ),
                     Expanded(
                       child: Text(
-                        'Scannez Pour Rechercher',
+                        'Scanner',
                         textAlign: TextAlign.center,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -237,7 +293,42 @@ class _ScanPageState extends State<ScanPage>
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    GestureDetector(
+                      //onTap: _pickGallery,
+                      onTap: _takePhoto,
+                      child: Column(children: [
+                        Container(
+                          width: 68,
+                          height: 68,
+                          decoration: const BoxDecoration(
+                              shape: BoxShape.circle, color: AppColors.blanc),
+                          child: const Icon(
+                            Icons.photo_library_rounded,
+                            color: AppColors.blanc,
+                            size: 30,
+                          ),
+                        ),
+                        /*const SizedBox(height: 8),
+                        Text(
+                          'Scanner',
+                          style: GoogleFonts.montserrat(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.blanc,
+                          ),
+                        )*/
+                      ]),
+                    )
                     // Galerie
+                    /*const SizedBox(height: 8),
+                        Text(
+                          'Scanner',
+                          style: GoogleFonts.montserrat(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.blanc,
+                          ),
+                        )
                     Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -263,8 +354,9 @@ class _ScanPageState extends State<ScanPage>
                             fontWeight: FontWeight.w600,
                             color: AppColors.blanc,
                           ),
-                        ),
-                        const SizedBox(height: 8),
+                        )),
+                        Column(
+                        children: [const SizedBox(height: 8),
                         GestureDetector(
                           onTap: () {},
                           child: Container(
@@ -287,59 +379,9 @@ class _ScanPageState extends State<ScanPage>
                           ),
                         )
                       ],
-                    ),
-
-                    const SizedBox(width: 40),
+                    ),*/
 
                     // Scanner
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        GestureDetector(
-                          onTap: _cameraReady ? _takePhoto : null,
-                          child: Container(
-                            width: 68,
-                            height: 68,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: LinearGradient(
-                                colors: _cameraReady
-                                    ? [
-                                        AppColors.vertOlive,
-                                        AppColors.vertFonce,
-                                      ]
-                                    : [
-                                        AppColors.gris.withValues(alpha: 0.4),
-                                        AppColors.gris.withValues(alpha: 0.6),
-                                      ],
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.vertFonce
-                                      .withValues(alpha: 0.25),
-                                  blurRadius: 12,
-                                  offset: const Offset(0, 6),
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Icons.camera_alt_rounded,
-                              color: AppColors.blanc,
-                              size: 30,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Scanner',
-                          style: GoogleFonts.montserrat(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.blanc,
-                          ),
-                        ),
-                      ],
-                    ),
                   ],
                 ),
               ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:taxawu/pages/scan_page.dart';
 import 'package:taxawu/pages/scanpage.dart';
 
 class ScannerCard extends StatelessWidget {
@@ -23,7 +22,7 @@ class ScannerCard extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.green.withOpacity(.35),
+            color: Colors.green.withValues(alpha: .35),
             blurRadius: 25,
             offset: const Offset(0, 12),
           ),
@@ -39,7 +38,7 @@ class ScannerCard extends StatelessWidget {
               width: 300,
               height: 300,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(.08),
+                color: Colors.white.withValues(alpha: .08),
                 shape: BoxShape.circle,
               ),
             ),
@@ -50,7 +49,7 @@ class ScannerCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
+                  const Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -90,9 +89,9 @@ class ScannerCard extends StatelessWidget {
                   Container(
                     width: 50,
                     height: 50,
-                    margin: EdgeInsets.only(right: 25, top: 25),
+                    margin: const EdgeInsets.only(right: 25, top: 25),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(.15),
+                      color: Colors.white.withValues(alpha: .15),
                       borderRadius: BorderRadius.circular(22),
                     ),
                     child: const Icon(
@@ -120,7 +119,7 @@ class ScannerCard extends StatelessWidget {
                       },
                       style: ElevatedButton.styleFrom(
                         elevation: 12,
-                        shadowColor: Colors.orange.withOpacity(.5),
+                        shadowColor: Colors.orange.withValues(alpha: .5),
                         backgroundColor: const Color(0xFFFF8A00),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(35),
