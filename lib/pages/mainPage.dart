@@ -11,6 +11,12 @@ import 'package:speech_to_text/speech_to_text.dart';
 import '../components/Cards/espece_card.dart';
 
 class mainPage extends StatefulWidget {
+  final VoidCallback onExplore;
+
+  const mainPage({
+    super.key,
+    required this.onExplore,
+  });
   @override
   State<mainPage> createState() => _mainPageState();
 }
@@ -221,7 +227,7 @@ class _mainPageState extends State<mainPage> {
               String categorie = categories[index];
 
               return Padding(
-                padding: EdgeInsets.symmetric(horizontal: 5),
+                padding: const EdgeInsets.symmetric(horizontal: 5),
                 child: ChoiceChip(
                   showCheckmark: false,
                   selectedColor: categorie == "Animal"
@@ -275,7 +281,7 @@ class _mainPageState extends State<mainPage> {
           ),
         ),
         Padding(
-            padding: EdgeInsets.all(20),
+            padding: const EdgeInsets.all(20),
             child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -288,9 +294,7 @@ class _mainPageState extends State<mainPage> {
                     ),
                   ),
                   InkWell(
-                    onTap: () {
-                      // Navigation vers toutes les espèces
-                    },
+                    onTap: widget.onExplore,
                     child: Row(
                       children: const [
                         Text(
@@ -342,22 +346,23 @@ class _mainPageState extends State<mainPage> {
                     spacing: 10,
                     children: [
                   Container(
-                      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 5, vertical: 3),
                       child: Text(
                         "QUIZ DU JOUR",
-                        style: TextStyle(color: Colors.white),
+                        style: const TextStyle(color: Colors.white),
                       ),
                       decoration: BoxDecoration(
-                          color: Color(0xFFE4F1FA).withValues(alpha: 0.3),
+                          color: const Color(0xFFE4F1FA).withValues(alpha: 0.3),
                           borderRadius: BorderRadius.circular(20))),
-                  Text(
+                  const Text(
                     "Testez vos connaissances",
                     style: TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.bold),
                   ),
-                  Expanded(
+                  const Expanded(
                       child: Text(
                     "5 questions sur la faune & flore du Sénégal. +50 XP à la clé.",
                     style: TextStyle(color: Colors.white, fontSize: 11),
@@ -371,7 +376,7 @@ class _mainPageState extends State<mainPage> {
                 color: AppColors.blanc,
               ),
               style: ElevatedButton.styleFrom(
-                  shape: CircleBorder(),
+                  shape: const CircleBorder(),
                   backgroundColor: AppColors.grisClair.withValues(alpha: 0.3)),
             )
           ]),
@@ -385,13 +390,14 @@ class _mainPageState extends State<mainPage> {
               color: Colors.blue.shade50,
               iconColor: Colors.blue,
             ),
-            padding: EdgeInsets.all(15)),
+            padding: const EdgeInsets.all(15)),
         Container(
-            margin: EdgeInsets.only(right: 20, top: 5, left: 20, bottom: 20),
+            margin:
+                const EdgeInsets.only(right: 20, top: 5, left: 20, bottom: 20),
             alignment: Alignment.centerLeft,
-            child: Text("Actualités biodiversité",
+            child: const Text("Actualités biodiversité",
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold))),
-        Padding(
+        const Padding(
             child: NewsCard(
               image: "assets/images/news1.jpg",
               title:
@@ -399,7 +405,7 @@ class _mainPageState extends State<mainPage> {
               update: "Il y a 3h",
             ),
             padding: EdgeInsets.only(right: 20, left: 20, bottom: 5)),
-        Padding(
+        const Padding(
             child: NewsCard(
               image: "assets/images/sea-turtles.jpg",
               title:
@@ -407,7 +413,7 @@ class _mainPageState extends State<mainPage> {
               update: "Hier",
             ),
             padding: EdgeInsets.all(15)),
-        Padding(
+        const Padding(
             child: NewsCard(
               image: "assets/images/old_baobab.jpg",
               title: "Comment le baobab s'adapte au changement climatique ?",

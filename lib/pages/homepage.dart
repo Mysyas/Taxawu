@@ -14,14 +14,20 @@ class Homepage extends StatefulWidget {
 
 class _HomePageState extends State<Homepage> {
   int currentIndex = 0;
-  final List<Widget> pages = [
-    mainPage(),
-    const explorePage(),
-    const ScanPage()
-  ];
+
+  void handleExplorePage() {
+    setState(() {
+      currentIndex = 1;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final List<Widget> pages = [
+      mainPage(onExplore: handleExplorePage),
+      const explorePage(),
+      const ScanPage()
+    ];
     return Scaffold(
       bottomNavigationBar: CustomBottomNav(
           currentIndex: currentIndex,

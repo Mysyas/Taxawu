@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:taxawu/pages/info_page.dart';
 import 'package:taxawu/theme/app_colors.dart';
 
 class NewsCard extends StatelessWidget {
@@ -69,6 +70,28 @@ class NewsCard extends StatelessWidget {
                   )
               ]),
         ),
-        onTap: () {});
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const ArticleDetailPage(article: {
+                "title": "La protection des tortues marines au Sénégal",
+                "category": "Conservation",
+                "date": "25 Novembre 2026",
+                "readingTime": "4 min",
+                "image":
+                    "https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f",
+                "introduction":
+                    "Les tortues marines jouent un rôle essentiel dans l'équilibre des écosystèmes marins.",
+                "content": [
+                  "Le Sénégal abrite plusieurs espèces de tortues marines qui fréquentent ses eaux et ses plages.",
+                  "La destruction des habitats, la pollution plastique et les captures accidentelles constituent des menaces importantes.",
+                  "La sensibilisation des communautés locales et la protection des sites de ponte contribuent à leur conservation."
+                ],
+                "source": "Source à renseigner"
+              }),
+            ),
+          );
+        });
   }
 }

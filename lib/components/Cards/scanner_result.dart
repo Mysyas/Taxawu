@@ -24,7 +24,7 @@ class EspeceResultSheet extends StatelessWidget {
       height: MediaQuery.of(context).size.height * 0.4,
       padding: EdgeInsets.fromLTRB(
         40,
-        32,
+        20,
         40,
         MediaQuery.of(context).padding.bottom + 28,
       ),
