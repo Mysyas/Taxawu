@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:taxawu/components/NavigationBar/custom_bottomNavbar.dart';
+import 'package:taxawu/pages/carte_page.dart';
 import 'package:taxawu/pages/explorepage.dart';
 import 'package:taxawu/pages/mainPage.dart';
+import 'package:taxawu/pages/profile_page.dart';
 import 'package:taxawu/pages/scanpage.dart';
 import 'package:taxawu/theme/app_colors.dart';
 
@@ -26,7 +28,9 @@ class _HomePageState extends State<Homepage> {
     final List<Widget> pages = [
       mainPage(onExplore: handleExplorePage),
       const explorePage(),
-      const ScanPage()
+      const ScanPage(),
+      const CartePage(),
+      const ProfilePage()
     ];
     return Scaffold(
       bottomNavigationBar: CustomBottomNav(

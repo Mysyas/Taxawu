@@ -3,6 +3,7 @@ import 'package:taxawu/components/Cards/avatar.dart';
 import 'package:taxawu/components/Cards/new_card.dart';
 import 'package:taxawu/components/Cards/new_card_icon.dart';
 import 'package:taxawu/components/Cards/scanner_card.dart';
+import 'package:taxawu/components/Popups/notifications_popup.dart';
 import 'package:taxawu/helpers/especes_helper.dart';
 import 'package:taxawu/models/espece_model.dart';
 import 'package:taxawu/theme/app_colors.dart';
@@ -137,7 +138,9 @@ class _mainPageState extends State<mainPage> {
                     child: CircleAvatar(
                       backgroundColor: AppColors.blanc,
                       child: IconButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            showNotificationsPopup(context);
+                          },
                           icon: const Badge(
                               isLabelVisible: false,
                               child: Icon(Icons.notifications_none))),
@@ -421,6 +424,16 @@ class _mainPageState extends State<mainPage> {
             ),
             padding: EdgeInsets.only(right: 20, left: 20, bottom: 20))
       ]),
+    );
+  }
+
+  void showNotificationsPopup(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      barrierColor: Colors.black.withOpacity(0.35),
+      builder: (context) => const NotificationsPopup(),
     );
   }
 }
